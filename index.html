@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Backend Mastery 🚀</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px #667eea); }
+            to { filter: drop-shadow(0 0 20px #764ba2); }
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+            padding: 20px 40px;
+            border-radius: 15px;
+            border: 2px solid #667eea;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .level-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .xp-bar-container {
+            max-width: 600px;
+            margin: 10px auto;
+            background: #1a1a2e;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #667eea;
+            position: relative;
+        }
+
+        .xp-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category {
+            background: linear-gradient(135deg, #16213e 0%, #1e3a5f 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #334b6e;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .category-header:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title h2 {
+            color: #667eea;
+            font-size: 1.8em;
+        }
+
+        .category-progress {
+            font-size: 1.2em;
+            color: #a0a0a0;
+        }
+
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #252540 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #334b6e;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-card:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .concept-card.completed {
+            border-color: #4ecca3;
+            background: linear-gradient(135deg, #1a2e1a 0%, #254025 100%);
+        }
+
+        .concept-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border: 3px solid #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .checkbox:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: scale(1.1);
+        }
+
+        .checkbox.checked {
+            background: #4ecca3;
+            border-color: #4ecca3;
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: #0a0a0a;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .concept-title {
+            flex: 1;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .notes-section {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .notes-section.visible {
+            display: block;
+        }
+
+        .notes-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            color: #667eea;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .notes-toggle:hover {
+            background: rgba(102, 126, 234, 0.3);
+            transform: translateX(3px);
+        }
+
+        .notes-toggle.has-notes {
+            background: rgba(78, 204, 163, 0.2);
+            border-color: #4ecca3;
+            color: #4ecca3;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            background: #0a0a0a;
+            border: 2px solid #334b6e;
+            border-radius: 8px;
+            padding: 10px;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.9em;
+            resize: vertical;
+            min-height: 60px;
+            transition: border-color 0.3s ease;
+        }
+
+        .notes-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .notes-textarea::placeholder {
+            color: #666;
+        }
+
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5em;
+            animation: celebrate 1s ease-out;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes celebrate {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            animation: particle-fall 1s ease-out forwards;
+        }
+
+        @keyframes particle-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .level-up-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .level-up-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .level-up-content h2 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: pulse 1s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .reset-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .streak-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .collapse-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .collapsed .collapse-icon {
+            transform: rotate(-90deg);
+        }
+
+        .concepts-grid.collapsed {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>☕ Java Backend Mastery</h1>
+        <p style="font-size: 1.2em; color: #a0a0a0;">Master Backend Engineering with Java</p>
+    </div>
+
+    <div class="level-info">
+        <h2 style="font-size: 2em; margin-bottom: 10px;">
+            Level <span id="level">1</span> Developer
+            <span class="streak-badge" id="streak">🔥 0 day streak</span>
+        </h2>
+        <div class="xp-bar-container">
+            <div class="xp-bar" id="xpBar">
+                <span id="xpText">0 / 100 XP</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>COMPLETED</h3>
+            <div class="value" id="completedCount">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>TOTAL CONCEPTS</h3>
+            <div class="value" id="totalCount">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>PROGRESS</h3>
+            <div class="value" id="progressPercent">0%</div>
+        </div>
+    </div>
+
+    <div class="container" id="categoriesContainer"></div>
+
+    <button class="reset-btn" onclick="resetProgress()">🔄 Reset Progress</button>
+
+    <script>
+        const categories = [
+            {
+                name: "Core Java Fundamentals",
+                icon: "🎯",
+                concepts: [
+                    "Variables, Data Types & Operators",
+                    "Control Flow (if-else, switch, loops)",
+                    "Methods & Parameter Passing",
+                    "Object-Oriented Programming (Classes & Objects)",
+                    "Inheritance & Polymorphism",
+                    "Abstraction & Interfaces",
+                    "Encapsulation & Access Modifiers",
+                    "Static & Final Keywords",
+                    "Exception Handling (try-catch-finally)",
+                    "Custom Exceptions"
+                ]
+            },
+            {
+                name: "Collections Framework",
+                icon: "📦",
+                concepts: [
+                    "List (ArrayList, LinkedList)",
+                    "Set (HashSet, TreeSet, LinkedHashSet)",
+                    "Map (HashMap, TreeMap, LinkedHashMap)",
+                    "Queue & Deque",
+                    "Collections Utility Class",
+                    "Comparable & Comparator",
+                    "Iterators & forEach"
+                ]
+            },
+            {
+                name: "Advanced Java",
+                icon: "🚀",
+                concepts: [
+                    "Generics",
+                    "Lambda Expressions",
+                    "Functional Interfaces",
+                    "Stream API",
+                    "Optional Class",
+                    "Method References",
+                    "Multithreading Basics",
+                    "Thread Synchronization",
+                    "ExecutorService & Thread Pools",
+                    "CompletableFuture"
+                ]
+            },
+            {
+                name: "Spring Framework Core",
+                icon: "🌱",
+                concepts: [
+                    "Dependency Injection (DI)",
+                    "Inversion of Control (IoC)",
+                    "Bean Lifecycle",
+                    "Component Scanning",
+                    "@Autowired, @Component, @Service, @Repository",
+                    "Application Context",
+                    "Bean Scopes (Singleton, Prototype, etc.)"
+                ]
+            },
+            {
+                name: "Spring Boot",
+                icon: "⚡",
+                concepts: [
+                    "Spring Boot Basics & Auto-configuration",
+                    "@SpringBootApplication",
+                    "application.properties / application.yml",
+                    "Spring Boot Starters",
+                    "Actuator & Health Checks",
+                    "Profiles (dev, test, prod)",
+                    "Logging Configuration"
+                ]
+            },
+            {
+                name: "REST APIs & Web",
+                icon: "🌐",
+                concepts: [
+                    "RESTful Principles",
+                    "@RestController & @RequestMapping",
+                    "HTTP Methods (GET, POST, PUT, DELETE, PATCH)",
+                    "@PathVariable & @RequestParam",
+                    "@RequestBody & @ResponseBody",
+                    "ResponseEntity & HTTP Status Codes",
+                    "Exception Handling (@ControllerAdvice)",
+                    "CORS Configuration",
+                    "Request/Response Validation (@Valid, @NotNull, etc.)"
+                ]
+            },
+            {
+                name: "Database & Persistence",
+                icon: "💾",
+                concepts: [
+                    "JDBC Basics",
+                    "JPA (Java Persistence API)",
+                    "Hibernate ORM",
+                    "Entity Mapping (@Entity, @Table, @Id)",
+                    "Relationships (@OneToMany, @ManyToOne, @ManyToMany)",
+                    "JPQL & Native Queries",
+                    "Spring Data JPA Repositories",
+                    "CrudRepository & JpaRepository",
+                    "Custom Query Methods",
+                    "Pagination & Sorting",
+                    "Transactions (@Transactional)"
+                ]
+            },
+            {
+                name: "Microservices",
+                icon: "🔷",
+                concepts: [
+                    "Microservices Architecture Basics",
+                    "Service Discovery (Eureka)",
+                    "API Gateway (Spring Cloud Gateway)",
+                    "Load Balancing",
+                    "Circuit Breaker (Resilience4j)",
+                    "Distributed Configuration (Spring Cloud Config)",
+                    "Inter-service Communication (REST, Feign Client)",
+                    "Message Queues (RabbitMQ, Kafka basics)"
+                ]
+            },
+            {
+                name: "Security",
+                icon: "🔒",
+                concepts: [
+                    "Spring Security Basics",
+                    "Authentication vs Authorization",
+                    "JWT (JSON Web Tokens)",
+                    "OAuth 2.0 Basics",
+                    "Password Encoding (BCrypt)",
+                    "Security Configuration",
+                    "Role-Based Access Control (RBAC)"
+                ]
+            },
+            {
+                name: "Testing",
+                icon: "🧪",
+                concepts: [
+                    "JUnit 5 Basics",
+                    "Mockito for Mocking",
+                    "Unit Testing",
+                    "Integration Testing",
+                    "@SpringBootTest",
+                    "@MockBean",
+                    "Test-Driven Development (TDD) Basics"
+                ]
+            },
+            {
+                name: "Build Tools & DevOps",
+                icon: "🛠️",
+                concepts: [
+                    "Maven Basics (pom.xml)",
+                    "Gradle Basics",
+                    "Docker Basics (Containerization)",
+                    "Docker Compose",
+                    "CI/CD Concepts",
+                    "Git & Version Control"
+                ]
+            }
+        ];
+
+        let progress = JSON.parse(localStorage.getItem('javaProgress') || '{}');
+        let notes = JSON.parse(localStorage.getItem('javaNotes') || '{}');
+        let stats = JSON.parse(localStorage.getItem('javaStats') || '{"xp": 0, "level": 1, "lastCompletedDate": null, "streak": 0}');
+
+        function initializeProgress() {
+            categories.forEach((category, catIndex) => {
+                category.concepts.forEach((concept, conIndex) => {
+                    const key = `${catIndex}-${conIndex}`;
+                    if (!(key in progress)) {
+                        progress[key] = false;
+                    }
+                });
+            });
+            saveProgress();
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = '';
+            
+            let totalConcepts = 0;
+            let completedConcepts = 0;
+
+            categories.forEach((category, catIndex) => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category';
+                
+                const completed = category.concepts.filter((_, conIndex) => 
+                    progress[`${catIndex}-${conIndex}`]
+                ).length;
+                
+                totalConcepts += category.concepts.length;
+                completedConcepts += completed;
+
+                categoryDiv.innerHTML = `
+                    <div class="category-header" onclick="toggleCategory(${catIndex})">
+                        <div class="category-title">
+                            <span style="font-size: 1.5em;">${category.icon}</span>
+                            <h2>${category.name}</h2>
+                        </div>
+                        <div>
+                            <span class="category-progress">${completed}/${category.concepts.length}</span>
+                            <span class="collapse-icon" style="font-size: 1.5em; margin-left: 15px;">▼</span>
+                        </div>
+                    </div>
+                    <div class="concepts-grid" id="category-${catIndex}">
+                        ${category.concepts.map((concept, conIndex) => {
+                            const key = `${catIndex}-${conIndex}`;
+                            const isCompleted = progress[key];
+                            const note = notes[key] || '';
+                            
+                            return `
+                                <div class="concept-card ${isCompleted ? 'completed' : ''}" id="card-${catIndex}-${conIndex}">
+                                    <div class="concept-header">
+                                        <div class="checkbox ${isCompleted ? 'checked' : ''}" 
+                                             onclick="toggleConcept(${catIndex}, ${conIndex})">
+                                        </div>
+                                        <div class="concept-title">${concept}</div>
+                                    </div>
+                                    <div class="notes-toggle ${note ? 'has-notes' : ''}" onclick="toggleNotes(${catIndex}, ${conIndex})">
+                                        <span id="notes-icon-${catIndex}-${conIndex}">📝</span>
+                                        <span id="notes-label-${catIndex}-${conIndex}">${note ? 'View Notes' : 'Add Notes'}</span>
+                                    </div>
+                                    <div class="notes-section" id="notes-${catIndex}-${conIndex}">
+                                        <textarea 
+                                            class="notes-textarea" 
+                                            placeholder="💭 Add your notes here..."
+                                            onchange="saveNote(${catIndex}, ${conIndex}, this.value)"
+                                            onblur="updateNotesButton(${catIndex}, ${conIndex})"
+                                        >${note}</textarea>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(categoryDiv);
+            });
+
+            updateStats(completedConcepts, totalConcepts);
+        }
+
+        function toggleCategory(catIndex) {
+            const grid = document.getElementById(`category-${catIndex}`);
+            const category = grid.parentElement;
+            grid.classList.toggle('collapsed');
+            category.classList.toggle('collapsed');
+        }
+
+        function toggleConcept(catIndex, conIndex) {
+            const key = `${catIndex}-${conIndex}`;
+            const wasCompleted = progress[key];
+            progress[key] = !wasCompleted;
+            
+            if (!wasCompleted) {
+                celebrateConcept();
+                addXP(10);
+                updateStreak();
+            } else {
+                removeXP(10);
+            }
+            
+            saveProgress();
+            renderCategories();
+        }
+
+        function saveNote(catIndex, conIndex, value) {
+            const key = `${catIndex}-${conIndex}`;
+            notes[key] = value;
+            localStorage.setItem('javaNotes', JSON.stringify(notes));
+        }
+
+        function toggleNotes(catIndex, conIndex) {
+            const notesSection = document.getElementById(`notes-${catIndex}-${conIndex}`);
+            notesSection.classList.toggle('visible');
+            
+            const icon = document.getElementById(`notes-icon-${catIndex}-${conIndex}`);
+            const label = document.getElementById(`notes-label-${catIndex}-${conIndex}`);
+            
+            if (notesSection.classList.contains('visible')) {
+                icon.textContent = '📖';
+                label.textContent = 'Hide Notes';
+            } else {
+                const key = `${catIndex}-${conIndex}`;
+                const hasNotes = notes[key] && notes[key].trim().length > 0;
+                icon.textContent = '📝';
+                label.textContent = hasNotes ? 'View Notes' : 'Add Notes';
+            }
+        }
+
+        function updateNotesButton(catIndex, conIndex) {
+            const key = `${catIndex}-${conIndex}`;
+            const hasNotes = notes[key] && notes[key].trim().length > 0;
+            const toggle = document.getElementById(`card-${catIndex}-${conIndex}`).querySelector('.notes-toggle');
+            const label = document.getElementById(`notes-label-${catIndex}-${conIndex}`);
+            
+            if (hasNotes) {
+                toggle.classList.add('has-notes');
+                label.textContent = 'View Notes';
+            } else {
+                toggle.classList.remove('has-notes');
+                label.textContent = 'Add Notes';
+            }
+        }
+
+        function celebrateConcept() {
+            // Celebration emoji
+            const celebration = document.createElement('div');
+            celebration.className = 'celebration';
+            celebration.textContent = ['🎉', '🔥', '⚡', '💪', '🚀', '✨'][Math.floor(Math.random() * 6)];
+            document.body.appendChild(celebration);
+            setTimeout(() => celebration.remove(), 1000);
+
+            // Particles
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => createParticle(), i * 30);
+            }
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = Math.random() * window.innerHeight * 0.3 + 'px';
+            particle.style.background = ['#667eea', '#764ba2', '#4ecca3', '#f093fb', '#f5576c'][Math.floor(Math.random() * 5)];
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 1000);
+        }
+
+        function addXP(amount) {
+            stats.xp += amount;
+            const xpForNextLevel = stats.level * 100;
+            
+            if (stats.xp >= xpForNextLevel) {
+                stats.level++;
+                stats.xp = stats.xp - xpForNextLevel;
+                showLevelUp();
+            }
+            
+            saveStats();
+            updateXPBar();
+        }
+
+        function removeXP(amount) {
+            stats.xp = Math.max(0, stats.xp - amount);
+            saveStats();
+            updateXPBar();
+        }
+
+        function updateXPBar() {
+            const xpForNextLevel = stats.level * 100;
+            const percent = (stats.xp / xpForNextLevel) * 100;
+            const xpBar = document.getElementById('xpBar');
+            const xpText = document.getElementById('xpText');
+            
+            xpBar.style.width = percent + '%';
+            xpText.textContent = `${stats.xp} / ${xpForNextLevel} XP`;
+            document.getElementById('level').textContent = stats.level;
+        }
+
+        function showLevelUp() {
+            const modal = document.createElement('div');
+            modal.className = 'level-up-modal';
+            modal.innerHTML = `
+                <div class="level-up-content">
+                    <h2>🎊 LEVEL UP! 🎊</h2>
+                    <p style="font-size: 3em; margin: 20px 0;">Level ${stats.level}</p>
+                    <p style="font-size: 1.5em;">You're becoming a Java Master!</p>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            setTimeout(() => modal.remove(), 3000);
+            
+            // Extra particles for level up
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => createParticle(), i * 20);
+            }
+        }
+
+        function updateStreak() {
+            const today = new Date().toDateString();
+            const lastDate = stats.lastCompletedDate;
+            
+            if (lastDate !== today) {
+                if (lastDate) {
+                    const last = new Date(lastDate);
+                    const now = new Date(today);
+                    const diffTime = now - last;
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    
+                    if (diffDays === 1) {
+                        stats.streak++;
+                    } else if (diffDays > 1) {
+                        stats.streak = 1;
+                    }
+                } else {
+                    stats.streak = 1;
+                }
+                
+                stats.lastCompletedDate = today;
+                saveStats();
+            }
+            
+            document.getElementById('streak').textContent = `🔥 ${stats.streak} day streak`;
+        }
+
+        function updateStats(completed, total) {
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('progressPercent').textContent = 
+                total > 0 ? Math.round((completed / total) * 100) + '%' : '0%';
+        }
+
+        function saveProgress() {
+            localStorage.setItem('javaProgress', JSON.stringify(progress));
+        }
+
+        function saveStats() {
+            localStorage.setItem('javaStats', JSON.stringify(stats));
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone!')) {
+                progress = {};
+                notes = {};
+                stats = {"xp": 0, "level": 1, "lastCompletedDate": null, "streak": 0};
+                localStorage.clear();
+                initializeProgress();
+                renderCategories();
+                updateXPBar();
+                document.getElementById('streak').textContent = '🔥 0 day streak';
+            }
+        }
+
+        // Initialize
+        initializeProgress();
+        renderCategories();
+        updateXPBar();
+        document.getElementById('streak').textContent = `🔥 ${stats.streak} day streak`;
+    </script>
+</body>
+</html>
