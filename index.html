@@ -19,6 +19,7 @@
             padding: 20px;
             position: relative;
             overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
         .header {
@@ -28,7 +29,7 @@
         }
 
         .header h1 {
-            font-size: 3em;
+            font-size: clamp(1.8em, 5vw, 3em);
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -45,18 +46,27 @@
         .stats-container {
             display: flex;
             justify-content: center;
-            gap: 30px;
+            gap: 15px;
             flex-wrap: wrap;
             margin-bottom: 30px;
         }
 
         .stat-card {
             background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
-            padding: 20px 40px;
+            padding: 15px 25px;
             border-radius: 15px;
             border: 2px solid #667eea;
             box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
             transition: transform 0.3s ease;
+            min-width: 120px;
+            flex: 1 1 auto;
+        }
+
+        @media (max-width: 768px) {
+            .stat-card {
+                padding: 12px 20px;
+                min-width: 100px;
+            }
         }
 
         .stat-card:hover {
@@ -70,7 +80,7 @@
         }
 
         .stat-card .value {
-            font-size: 2.5em;
+            font-size: clamp(1.8em, 4vw, 2.5em);
             font-weight: bold;
             color: #ffffff;
         }
@@ -78,6 +88,10 @@
         .level-info {
             text-align: center;
             margin-bottom: 30px;
+        }
+
+        .level-info h2 {
+            font-size: clamp(1.5em, 4vw, 2em);
         }
 
         .xp-bar-container {
@@ -99,7 +113,11 @@
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            font-size: 0.9em;
+            font-size: clamp(0.75em, 2vw, 0.9em);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 8px;
         }
 
         .container {
@@ -131,6 +149,11 @@
             background: rgba(102, 126, 234, 0.1);
         }
 
+        .category-header:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+
         .category-title {
             display: flex;
             align-items: center;
@@ -149,9 +172,15 @@
 
         .concepts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 15px;
             margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .concept-card {
@@ -162,12 +191,18 @@
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            cursor: pointer;
         }
 
         .concept-card:hover {
             border-color: #667eea;
             transform: translateY(-3px);
             box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .concept-card:focus-within {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
         }
 
         .concept-card.completed {
@@ -194,11 +229,18 @@
             justify-content: center;
             transition: all 0.3s ease;
             background: transparent;
+            position: relative;
+            flex-shrink: 0;
         }
 
         .checkbox:hover {
             background: rgba(102, 126, 234, 0.2);
-            transform: scale(1.1);
+            transform: scale(1.05);
+        }
+
+        .checkbox:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
         }
 
         .checkbox.checked {
@@ -218,6 +260,8 @@
             font-size: 1.1em;
             font-weight: 600;
             color: #ffffff;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .notes-section {
@@ -242,11 +286,17 @@
             color: #667eea;
             transition: all 0.3s ease;
             margin-top: 8px;
+            user-select: none;
         }
 
         .notes-toggle:hover {
             background: rgba(102, 126, 234, 0.3);
             transform: translateX(3px);
+        }
+
+        .notes-toggle:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
         }
 
         .notes-toggle.has-notes {
@@ -267,10 +317,12 @@
             resize: vertical;
             min-height: 60px;
             transition: border-color 0.3s ease;
+            box-sizing: border-box;
         }
 
         .notes-textarea:focus {
-            outline: none;
+            outline: 2px solid #667eea;
+            outline-offset: -2px;
             border-color: #667eea;
         }
 
@@ -333,6 +385,7 @@
             justify-content: center;
             z-index: 2000;
             animation: fadeIn 0.3s ease;
+            cursor: pointer;
         }
 
         @keyframes fadeIn {
@@ -346,6 +399,16 @@
             border-radius: 20px;
             text-align: center;
             animation: scaleIn 0.5s ease;
+            cursor: default;
+            position: relative;
+            max-width: 90%;
+            margin: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .level-up-content {
+                padding: 30px 20px;
+            }
         }
 
         @keyframes scaleIn {
@@ -360,9 +423,37 @@
         }
 
         .level-up-content h2 {
-            font-size: 4em;
+            font-size: clamp(2em, 6vw, 4em);
             margin-bottom: 20px;
             animation: pulse 1s ease infinite;
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .close-modal-btn:focus {
+            outline: 2px solid white;
+            outline-offset: 2px;
         }
 
         @keyframes pulse {
@@ -383,11 +474,30 @@
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .reset-btn {
+                bottom: 15px;
+                right: 15px;
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
         }
 
         .reset-btn:hover {
             transform: translateY(-3px);
             box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .reset-btn:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        .reset-btn:active {
+            transform: translateY(-1px);
         }
 
         .streak-badge {
@@ -448,7 +558,7 @@
 
     <div class="container" id="categoriesContainer"></div>
 
-    <button class="reset-btn" onclick="resetProgress()">🔄 Reset Progress</button>
+    <button class="reset-btn" onclick="resetProgress()" aria-label="Reset all progress">🔄 Reset Progress</button>
 
     <script>
         const categories = [
@@ -644,7 +754,9 @@
                 completedConcepts += completed;
 
                 categoryDiv.innerHTML = `
-                    <div class="category-header" onclick="toggleCategory(${catIndex})">
+                    <div class="category-header" onclick="toggleCategory(${catIndex})" 
+                         onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); toggleCategory(${catIndex}); }"
+                         tabindex="0" role="button" aria-expanded="true" aria-label="Toggle ${category.name} category">
                         <div class="category-title">
                             <span style="font-size: 1.5em;">${category.icon}</span>
                             <h2>${category.name}</h2>
@@ -661,14 +773,22 @@
                             const note = notes[key] || '';
                             
                             return `
-                                <div class="concept-card ${isCompleted ? 'completed' : ''}" id="card-${catIndex}-${conIndex}">
+                                <div class="concept-card ${isCompleted ? 'completed' : ''}" id="card-${catIndex}-${conIndex}"
+                                     onclick="event.stopPropagation(); toggleConcept(${catIndex}, ${conIndex})"
+                                     onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); toggleConcept(${catIndex}, ${conIndex}); }"
+                                     tabindex="0" role="checkbox" aria-checked="${isCompleted}" aria-label="${concept}">
                                     <div class="concept-header">
                                         <div class="checkbox ${isCompleted ? 'checked' : ''}" 
-                                             onclick="toggleConcept(${catIndex}, ${conIndex})">
+                                             onclick="event.stopPropagation(); toggleConcept(${catIndex}, ${conIndex})"
+                                             onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); toggleConcept(${catIndex}, ${conIndex}); }"
+                                             tabindex="0" role="checkbox" aria-checked="${isCompleted}" aria-label="Mark ${concept} as ${isCompleted ? 'incomplete' : 'complete'}">
                                         </div>
                                         <div class="concept-title">${concept}</div>
                                     </div>
-                                    <div class="notes-toggle ${note ? 'has-notes' : ''}" onclick="toggleNotes(${catIndex}, ${conIndex})">
+                                    <div class="notes-toggle ${note ? 'has-notes' : ''}" 
+                                         onclick="event.stopPropagation(); toggleNotes(${catIndex}, ${conIndex})"
+                                         onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); toggleNotes(${catIndex}, ${conIndex}); }"
+                                         tabindex="0" role="button" aria-label="${note ? 'View notes' : 'Add notes'}">
                                         <span id="notes-icon-${catIndex}-${conIndex}">📝</span>
                                         <span id="notes-label-${catIndex}-${conIndex}">${note ? 'View Notes' : 'Add Notes'}</span>
                                     </div>
@@ -676,8 +796,9 @@
                                         <textarea 
                                             class="notes-textarea" 
                                             placeholder="💭 Add your notes here..."
-                                            onchange="saveNote(${catIndex}, ${conIndex}, this.value)"
+                                            oninput="saveNote(${catIndex}, ${conIndex}, this.value)"
                                             onblur="updateNotesButton(${catIndex}, ${conIndex})"
+                                            aria-label="Notes for ${concept}"
                                         >${note}</textarea>
                                     </div>
                                 </div>
@@ -695,14 +816,31 @@
         function toggleCategory(catIndex) {
             const grid = document.getElementById(`category-${catIndex}`);
             const category = grid.parentElement;
+            const header = category.querySelector('.category-header');
+            const isCollapsed = grid.classList.contains('collapsed');
+            
             grid.classList.toggle('collapsed');
             category.classList.toggle('collapsed');
+            
+            if (header) {
+                header.setAttribute('aria-expanded', !isCollapsed);
+            }
         }
 
         function toggleConcept(catIndex, conIndex) {
             const key = `${catIndex}-${conIndex}`;
             const wasCompleted = progress[key];
             progress[key] = !wasCompleted;
+            
+            const card = document.getElementById(`card-${catIndex}-${conIndex}`);
+            const checkbox = card.querySelector('.checkbox');
+            
+            if (card) {
+                card.setAttribute('aria-checked', !wasCompleted);
+                if (checkbox) {
+                    checkbox.setAttribute('aria-checked', !wasCompleted);
+                }
+            }
             
             if (!wasCompleted) {
                 celebrateConcept();
@@ -716,42 +854,69 @@
             renderCategories();
         }
 
+        let noteSaveTimeout = {};
         function saveNote(catIndex, conIndex, value) {
             const key = `${catIndex}-${conIndex}`;
             notes[key] = value;
-            localStorage.setItem('javaNotes', JSON.stringify(notes));
+            
+            // Debounce saves to avoid excessive localStorage writes
+            clearTimeout(noteSaveTimeout[key]);
+            noteSaveTimeout[key] = setTimeout(() => {
+                localStorage.setItem('javaNotes', JSON.stringify(notes));
+            }, 500);
         }
 
         function toggleNotes(catIndex, conIndex) {
             const notesSection = document.getElementById(`notes-${catIndex}-${conIndex}`);
+            const isVisible = notesSection.classList.contains('visible');
             notesSection.classList.toggle('visible');
             
             const icon = document.getElementById(`notes-icon-${catIndex}-${conIndex}`);
             const label = document.getElementById(`notes-label-${catIndex}-${conIndex}`);
+            const toggle = document.getElementById(`card-${catIndex}-${conIndex}`).querySelector('.notes-toggle');
             
-            if (notesSection.classList.contains('visible')) {
+            if (!isVisible) {
                 icon.textContent = '📖';
                 label.textContent = 'Hide Notes';
+                toggle.setAttribute('aria-label', 'Hide notes');
+                // Focus textarea when opening
+                setTimeout(() => {
+                    const textarea = notesSection.querySelector('.notes-textarea');
+                    if (textarea) textarea.focus();
+                }, 100);
             } else {
                 const key = `${catIndex}-${conIndex}`;
                 const hasNotes = notes[key] && notes[key].trim().length > 0;
                 icon.textContent = '📝';
                 label.textContent = hasNotes ? 'View Notes' : 'Add Notes';
+                toggle.setAttribute('aria-label', hasNotes ? 'View notes' : 'Add notes');
             }
         }
 
         function updateNotesButton(catIndex, conIndex) {
             const key = `${catIndex}-${conIndex}`;
+            // Save immediately on blur
+            const textarea = document.querySelector(`#notes-${catIndex}-${conIndex} .notes-textarea`);
+            if (textarea) {
+                notes[key] = textarea.value;
+                localStorage.setItem('javaNotes', JSON.stringify(notes));
+            }
+            
             const hasNotes = notes[key] && notes[key].trim().length > 0;
-            const toggle = document.getElementById(`card-${catIndex}-${conIndex}`).querySelector('.notes-toggle');
+            const card = document.getElementById(`card-${catIndex}-${conIndex}`);
+            if (!card) return;
+            
+            const toggle = card.querySelector('.notes-toggle');
             const label = document.getElementById(`notes-label-${catIndex}-${conIndex}`);
             
             if (hasNotes) {
                 toggle.classList.add('has-notes');
                 label.textContent = 'View Notes';
+                toggle.setAttribute('aria-label', 'View notes');
             } else {
                 toggle.classList.remove('has-notes');
                 label.textContent = 'Add Notes';
+                toggle.setAttribute('aria-label', 'Add notes');
             }
         }
 
@@ -813,16 +978,39 @@
         function showLevelUp() {
             const modal = document.createElement('div');
             modal.className = 'level-up-modal';
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-labelledby', 'level-up-title');
+            modal.setAttribute('aria-modal', 'true');
             modal.innerHTML = `
-                <div class="level-up-content">
-                    <h2>🎊 LEVEL UP! 🎊</h2>
-                    <p style="font-size: 3em; margin: 20px 0;">Level ${stats.level}</p>
-                    <p style="font-size: 1.5em;">You're becoming a Java Master!</p>
+                <div class="level-up-content" onclick="event.stopPropagation()">
+                    <button class="close-modal-btn" onclick="this.closest('.level-up-modal').remove()" aria-label="Close level up modal">×</button>
+                    <h2 id="level-up-title">🎊 LEVEL UP! 🎊</h2>
+                    <p style="font-size: clamp(2em, 5vw, 3em); margin: 20px 0;">Level ${stats.level}</p>
+                    <p style="font-size: clamp(1.2em, 3vw, 1.5em);">You're becoming a Java Master!</p>
                 </div>
             `;
             document.body.appendChild(modal);
             
-            setTimeout(() => modal.remove(), 3000);
+            // Close on background click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+            
+            // Close on Escape key
+            const handleEscape = (e) => {
+                if (e.key === 'Escape') {
+                    modal.remove();
+                    document.removeEventListener('keydown', handleEscape);
+                }
+            };
+            document.addEventListener('keydown', handleEscape);
+            
+            setTimeout(() => {
+                modal.remove();
+                document.removeEventListener('keydown', handleEscape);
+            }, 5000);
             
             // Extra particles for level up
             for (let i = 0; i < 50; i++) {
@@ -873,7 +1061,8 @@
         }
 
         function resetProgress() {
-            if (confirm('Are you sure you want to reset all progress? This cannot be undone!')) {
+            const confirmed = confirm('Are you sure you want to reset all progress? This cannot be undone!');
+            if (confirmed) {
                 progress = {};
                 notes = {};
                 stats = {"xp": 0, "level": 1, "lastCompletedDate": null, "streak": 0};
@@ -882,6 +1071,8 @@
                 renderCategories();
                 updateXPBar();
                 document.getElementById('streak').textContent = '🔥 0 day streak';
+                // Scroll to top after reset
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
 
